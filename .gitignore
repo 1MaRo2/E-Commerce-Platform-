@@ -1,0 +1,35 @@
+# Backend
+backend/target/
+backend/*.class
+backend/*.jar
+backend/*.war
+.idea/
+*.iml
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Sensitive / temp root files
+/buyer.json
+/cart_item.json
+/checkout.json
+/login.json
+/product.json
+/register.json
+/token.txt
+/buyer_token.txt

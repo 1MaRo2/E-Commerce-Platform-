@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #f3f4f6;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+        <tr>
+            <td style="background-color: #0284c7; padding: 30px; text-align: center;">
+                <h1 style="color: #ffffff; margin: 0; font-size: 28px;">MicroMart</h1>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 40px 30px;">
+                <h2 style="color: #111827; margin: 0 0 10px 0;">Thank you for your order!</h2>
+                <p style="color: #6b7280; font-size: 16px; margin: 0 0 30px 0;">Hi <span th:text="${userName}">Customer</span>,</p>
+
+                <table width="100%" cellpadding="0" cellspacing="0" style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+                    <tr style="background-color: #f9fafb;">
+                        <td style="padding: 15px 20px; font-size: 14px; color: #6b7280;">Order Number</td>
+                        <td style="padding: 15px 20px; font-size: 14px; font-weight: 600; text-align: right;" th:text="'#' + ${orderId}">#1234</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; font-size: 14px; color: #6b7280;">Date</td>
+                        <td style="padding: 15px 20px; font-size: 14px; text-align: right;" th:text="${orderDate}">2026-05-07</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; font-size: 14px; color: #6b7280;">Status</td>
+                        <td style="padding: 15px 20px; font-size: 14px; text-align: right;">
+                            <span th:text="${orderStatus}" style="background-color: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 9999px; font-size: 12px;">PENDING</span>
+                        </td>
+                    </tr>
+                    <tr style="background-color: #f9fafb;">
+                        <td style="padding: 15px 20px; font-size: 14px; color: #6b7280;">Total</td>
+                        <td style="padding: 15px 20px; font-size: 18px; font-weight: 700; color: #0284c7; text-align: right;" th:text="${orderTotal}">$29.99</td>
+                    </tr>
+                </table>
+
+                <div th:if="${items}" style="margin-top: 30px;">
+                    <h3 style="color: #111827; font-size: 16px; margin: 0 0 15px 0;">Items Ordered</h3>
+                    <div th:each="item : ${items}" style="border-bottom: 1px solid #e5e7eb; padding: 12px 0; display: flex; justify-content: space-between;">
+                        <div>
+                            <span style="font-weight: 500; color: #111827;" th:text="${item.product.name}">Product Name</span>
+                            <span style="color: #6b7280; font-size: 14px;" th:text="' x ' + ${item.quantity}"> x 1</span>
+                        </div>
+                        <span style="font-weight: 500; color: #111827;" th:text="'$' + ${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">$29.99</span>
+                    </div>
+                </div>
+
+                <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 30px;">
+                    <tr>
+                        <td style="text-align: center;">
+                            <a href="http://localhost:3000/orders" style="background-color: #0284c7; color: #ffffff; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; display: inline-block;">Track Your Order</a>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="color: #6b7280; font-size: 14px; margin-top: 30px;">Need help? Reply to this email or visit our support page.</p>
+            </td>
+        </tr>
+        <tr>
+            <td style="background-color: #f9fafb; padding: 20px 30px; text-align: center;">
+                <p style="color: #9ca3af; font-size: 12px; margin: 0;">&copy; 2026 MicroMart. All rights reserved.</p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
